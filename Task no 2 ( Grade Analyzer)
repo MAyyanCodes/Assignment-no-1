@@ -1,0 +1,105 @@
+#include<iostream>  // For input/output
+#include<iomanip> // For formatting output (setw, setprecision)
+using namespace std;
+int main() {
+
+    // Declare subject marks
+
+    int English;
+    int Math;
+    int Physics;
+    int Computer ;
+    int Chemistry;
+
+    // Declare grade and result strings
+
+    string GRADE;
+    string Result;
+
+    // Taking input
+
+    cout<<"Enter English Number : ";
+    cin>>English;
+    cout<<"Enter Math Number : ";
+    cin>>Math;
+    cout<<"Enter Physics Number : ";
+    cin>>Physics;
+    cout<<"Enter Computer Number : ";
+    cin>>Computer;
+    cout<<"Enter Chemistry Number : ";
+    cin>>Chemistry;
+
+    // Calculate total marks
+
+    int TotalMarks = English + Math + Physics + Computer + Chemistry;
+    cout<<"Total Marks is "<<TotalMarks<<endl;
+
+    // Calculate percentage
+
+    float Percentage = (TotalMarks/500.0)*100;
+    cout<<fixed<<setprecision(2);
+    cout<<"Percentage is: "<<Percentage<<endl;
+
+    // Determine grade
+
+    if (Percentage >= 90)  {
+        GRADE ="A+";
+        cout<<"GRADE: A+"<<endl;
+    }
+    else if (Percentage >= 80 && Percentage < 90) {
+        GRADE ="A";
+        cout<<"GRADE: A"<<endl;
+    }
+    else if (Percentage >= 70 && Percentage < 80)  {
+        GRADE ="B";
+        cout<<"GRADE: B"<<endl;
+    }
+    else if (Percentage >= 60 && Percentage < 70)  {
+        GRADE = "C";
+        cout<<"GRADE: C"<<endl;
+    }
+    else if (Percentage >= 50 && Percentage < 60)  {
+        GRADE = "D";
+        cout<<"GRADE: D"<<endl;
+    }
+    else  {
+        GRADE = "F";
+        cout<<"GRADE: F"<<endl;
+    }
+
+    // ----- Display report card
+
+    cout<<"----------------------------------------"<<endl;
+
+    cout<<"------------- REPORT CARD --------------"<<endl;
+
+    cout<<"----------------------------------------"<<endl;
+
+    cout<<left<<setw(20)<<"Subject"<<setw(10)<<"Marks"<<endl;
+
+    cout<<"-----------------------------------------------"<<endl;
+
+    cout<<left<<setw(20)<<"English"<<English<<endl;
+
+    cout<<left<<setw(20)<<"Math"<<Math<<endl;
+
+    cout<<left<<setw(20)<<"Physics"<<Physics<<endl;
+
+    cout<<left<<setw(20)<<"Computer"<<Computer<<endl;
+
+    cout<<left<<setw(20)<<"Chemistry"<<Chemistry<<endl;
+
+    cout<<"-------------------------------------------"<<endl;
+
+    cout<<left<<setw(20)<<"Total Marks"<<TotalMarks<<endl;
+
+    cout<<left<<setw(20)<<"Percentage"<<Percentage<<endl;
+
+    cout<<left<<setw(20)<<"GRADE"<<GRADE<<endl;
+
+    cout<<"-------------------------------------------"<<endl;
+
+    cout << left << setw(20) << "Result" << ((Percentage >= 50) ? "Pass" : "Fail") << endl;
+
+    return 0;
+}
